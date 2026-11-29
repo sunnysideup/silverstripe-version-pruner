@@ -76,9 +76,7 @@ class PruneAllVersionedRecordsReviewTemplates extends BuildTask
 
     protected function getObjectCountPerClassName(string $className): int
     {
-        if (! isset($this->objectCountPerClassNameCache[$className])) {
-            $this->objectCountPerClassNameCache[$className] = $className::get()->count();
-        }
+        $this->objectCountPerClassNameCache[$className] ??= $className::get()->count();
 
         return $this->objectCountPerClassNameCache[$className];
     }

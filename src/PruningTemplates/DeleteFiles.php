@@ -36,7 +36,7 @@ class DeleteFiles extends PruningTemplatesTemplate
 
     protected function hasBeenDeleted(): bool
     {
-        return (new SQLSelect())
+        return new SQLSelect()
             ->setFrom($this->baseTable . '_Versions')
             ->setSelect(['RecordID, WasDeleted'])
             ->addWhere($this->normaliseWhere(['"WasDeleted" = ?' => 1]))
