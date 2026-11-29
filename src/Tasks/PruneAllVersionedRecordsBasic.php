@@ -123,7 +123,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
 
         $hierarchies = $this->getVersionedHierarchies();
 
-        if (empty($hierarchies)) {
+        if ($hierarchies === []) {
             $this->say('No versioned hierarchies found. Nothing to do.');
 
             return Command::SUCCESS;
@@ -209,7 +209,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
         $schema = DataObject::getSchema();
         $tables = DB::table_list(); // keyed by lowercase table name
         $excluded = (array) $this->config()->get('exclude_base_classes');
-        $excludedLower = array_map('strtolower', $excluded);
+        $excludedLower = array_map(strtolower(...), $excluded);
 
         // Collect distinct versioned base classes.
         $baseClasses = [];
@@ -346,7 +346,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
                 $recordIds[] = (int) $row['RecordID'];
             }
 
-            if (empty($recordIds)) {
+            if ($recordIds === []) {
                 $this->say("    No more RecordIDs to process in {$versionsTable}.");
                 break;
             }
@@ -386,7 +386,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
                 $idsToDelete[] = (int) $row['ID'];
             }
 
-            if (empty($idsToDelete)) {
+            if ($idsToDelete === []) {
                 $batchCount++;
                 continue;
             }
@@ -461,7 +461,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
                 $recordIds[] = (int) $row['RecordID'];
             }
 
-            if (empty($recordIds)) {
+            if ($recordIds === []) {
                 $this->say("    No more RecordIDs to process in {$tableName}.");
                 break;
             }
@@ -484,7 +484,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
                 ];
             }
 
-            if (empty($subclassCombos)) {
+            if ($subclassCombos === []) {
                 $batchCount++;
                 continue;
             }
@@ -509,7 +509,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
                 }
             }
 
-            if (empty($orphans)) {
+            if ($orphans === []) {
                 $batchCount++;
                 continue;
             }

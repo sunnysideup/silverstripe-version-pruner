@@ -303,9 +303,7 @@ class RunForOneObject
     {
         // array of version IDs to delete
         // IMPORTANT
-        if (! isset($this->toDelete[$this->getUniqueKey()])) {
-            $this->toDelete[$this->getUniqueKey()] = [];
-        }
+        $this->toDelete[$this->getUniqueKey()] ??= [];
 
         $myTemplates = $this->findBestSuitedTemplates(false);
         if (is_array($myTemplates) && $myTemplates !== []) {
@@ -373,10 +371,7 @@ class RunForOneObject
                     break;
                 }
             }
-
-            if (! isset($this->templatesPerClassName[$this->object->ClassName])) {
-                $this->templatesPerClassName[$this->object->ClassName] = $templates['default'] ?? $classesWithOptions;
-            }
+            $this->templatesPerClassName[$this->object->ClassName] ??= $templates['default'] ?? $classesWithOptions;
         }
 
         return $this->templatesPerClassName[$this->object->ClassName];
