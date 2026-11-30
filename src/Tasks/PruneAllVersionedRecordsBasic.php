@@ -18,27 +18,21 @@ class PruneAllVersionedRecordsBasic extends BuildTask
 {
     /**
      * Number of RecordIDs to process per batch.
-     * @var int
      */
     private static int $batch_size = 1000;
 
     /**
      * Maximum number of batches to run per table per execution.
      * Set to 0 for unlimited.
-     * @var int
      */
     private static int $max_batches = 100;
 
     /**
      * Minimum number of most-recent versions to keep per record,
      * regardless of age. These are NEVER deleted.
-     * @var int
      */
     private static int $keep_versions = 10;
 
-    /**
-     * @var string
-     */
     private static string $delete_older_than_strtotime_phrase = '-12 months';
 
     /**
@@ -46,7 +40,6 @@ class PruneAllVersionedRecordsBasic extends BuildTask
      * or elemental block history. List by fully-qualified class name, e.g.
      *   - SilverStripe\Assets\File
      *   - DNADesign\Elemental\Models\BaseElement
-     * @var array
      */
     private static array $exclude_base_classes = [];
 
@@ -118,8 +111,8 @@ class PruneAllVersionedRecordsBasic extends BuildTask
 
         $beforeDate = date('Y-m-d H:i:s', strtotime($this->config()->get('delete_older_than_strtotime_phrase')));
 
-        $this->say("Settings: batch_size={$batchSize}, max_batches={$maxBatches}, keep_versions={$keepVersions}", 'created');
-        $this->say("Keeping last {$keepVersions} versions per record; of the rest, deleting versions older than {$beforeDate}", 'created');
+        $this->say("Settings: batch_size={$batchSize}, max_batches={$maxBatches}, keep_versions={$keepVersions}");
+        $this->say("Keeping last {$keepVersions} versions per record; of the rest, deleting versions older than {$beforeDate}");
 
         $hierarchies = $this->getVersionedHierarchies();
 
@@ -129,7 +122,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
             return Command::SUCCESS;
         }
 
-        $this->say('Found ' . count($hierarchies) . ' versioned hierarch' . (count($hierarchies) === 1 ? 'y' : 'ies') . ' to process.', 'created');
+        $this->say('Found ' . count($hierarchies) . ' versioned hierarch' . (count($hierarchies) === 1 ? 'y' : 'ies') . ' to process.');
 
         $grandTotalDeleted = 0;
 
@@ -141,7 +134,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
             $subclassVersionTables = $info['subclassVersionTables'];
 
             $stagingNote = $liveTable ? 'staged (draft + live protected)' : 'unstaged (draft protected)';
-            $this->say("=== {$baseClass} [{$versionsTable}] — {$stagingNote} ===", 'created');
+            $this->say("=== {$baseClass} [{$versionsTable}] — {$stagingNote} ===");
 
             $before = DB::query("SELECT COUNT(*) FROM \"{$versionsTable}\"")->value();
             $oldest = DB::query("SELECT MIN(\"LastEdited\") FROM \"{$versionsTable}\"")->value();
@@ -172,12 +165,12 @@ class PruneAllVersionedRecordsBasic extends BuildTask
             }
 
             $after = DB::query("SELECT COUNT(*) FROM \"{$versionsTable}\"")->value();
-            $this->say("  AFTER: {$after} versions. Deleted this hierarchy: {$deletedForHierarchy}", 'changed');
+            $this->say("  AFTER: {$after} versions. Deleted this hierarchy: {$deletedForHierarchy}");
 
             $grandTotalDeleted += $deletedForHierarchy;
         }
 
-        $this->say("Total deleted this run (all hierarchies): {$grandTotalDeleted}", 'created');
+        $this->say("Total deleted this run (all hierarchies): {$grandTotalDeleted}");
 
         if ($grandTotalDeleted > 0) {
             $this->say('Run again to continue pruning.');
@@ -189,7 +182,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
     /**
      * Write a line to the task output.
      */
-    private function say(string $message, string $type = ''): void
+    private function say(string $message): void
     {
         $this->polyOutput->writeln($message);
     }
@@ -329,7 +322,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
 
         while (true) {
             if ($maxBatches > 0 && $batchCount >= $maxBatches) {
-                $this->say("    Reached max batches ({$maxBatches}). Stopping.", 'changed');
+                $this->say("    Reached max batches ({$maxBatches}). Stopping.");
                 break;
             }
 
@@ -442,7 +435,7 @@ class PruneAllVersionedRecordsBasic extends BuildTask
 
         while (true) {
             if ($maxBatches > 0 && $batchCount >= $maxBatches) {
-                $this->say("    Reached max batches ({$maxBatches}). Stopping.", 'changed');
+                $this->say("    Reached max batches ({$maxBatches}). Stopping.");
                 break;
             }
 

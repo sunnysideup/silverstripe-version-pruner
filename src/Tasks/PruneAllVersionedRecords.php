@@ -25,19 +25,10 @@ class PruneAllVersionedRecords extends BuildTask
      */
     protected const MAX_ITEMS_PER_CLASS = 10000;
 
-    /**
-     * @var string
-     */
     protected static string $commandName = 'prune-all-versioned-records';
 
-    /**
-     * @var string
-     */
     protected string $title = 'Prune all versioned records';
 
-    /**
-     * @var string
-     */
     protected static string $description = 'Go through all dataobjects that are versioned and prune them as per schema provided.';
 
     protected $limit = self::MAX_ITEMS_PER_CLASS;

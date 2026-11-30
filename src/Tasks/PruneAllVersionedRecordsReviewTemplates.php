@@ -16,19 +16,10 @@ use Symfony\Component\Console\Input\InputInterface;
 
 class PruneAllVersionedRecordsReviewTemplates extends BuildTask
 {
-    /**
-     * @var string
-     */
     protected static string $commandName = 'prune-all-versioned-records-review-templates';
 
-    /**
-     * @var string
-     */
     protected string $title = 'Prune all versioned records - review templates for each dataobject';
 
-    /**
-     * @var string
-     */
     protected static string $description = 'Go through all dataobjects and shows the pruning schedule.';
 
     protected $objectCountPerClassNameCache = [];
