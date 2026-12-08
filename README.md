@@ -11,6 +11,30 @@
 
 ## tl;dr
 
+### Clean orphaned subclass versions before a database build
+
+Silverstripe's database build cleans subclass version rows whose `RecordID` and
+`Version` have no match in the base versions table. A large number of orphans
+can exceed the database's prepared-statement limit. This separate task performs
+the same comparison in batches without pruning valid version history:
+
+```shell
+vendor/bin/sake tasks:clean-versioned-orphans --dry --flush
+vendor/bin/sake tasks:clean-versioned-orphans
+vendor/bin/sake db:build --flush
+```
+
+Run the dry run first and review the counts. The deletion is permanent: back up
+the database before running it. Run from the CLI with writes to versioned data
+paused; rerun the task if interrupted. `--batch-size=1000` controls rows per
+batch (1–10000); the default is 1000 and can be changed through the task's
+`batch_size` config. The task respects `versioned_orphans_disabled` and checks
+configured versionable extension suffixes. It refuses to delete anything if an
+existing child versions table has no corresponding base versions table.
+Deploy this module version before running the task, then rebuild the database.
+The first command flushes Silverstripe's manifests so the new task is discovered;
+it also invokes the site's normal flush hooks. Check their effects before use.
+
 ### how it works
 
 There is a [build task](https://github.com/sunnysideup/silverstripe-version-pruner/blob/master/src/Tasks/PruneAllVersionedRecords.php) that runs through all the versioned classes in your database.
